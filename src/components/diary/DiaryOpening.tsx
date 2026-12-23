@@ -102,9 +102,9 @@ export function DiaryOpening({
   const { content } = useContent();
   const reduce = useReducedMotion();
   const name = content.people.herName;
-  const [phase, setPhase] = useState<OpeningPhase>(() => (startReady || reduce ? 'ready' : 'lines'));
+  const [phase, setPhase] = useState<OpeningPhase>(() => (startReady ? 'ready' : reduce ? 'cake' : 'lines'));
   const [lineIndex, setLineIndex] = useState(0);
-  const [wished, setWished] = useState(() => startReady || Boolean(reduce));
+  const [wished, setWished] = useState(() => startReady);
   const [blowing, setBlowing] = useState(false);
   const [opening, setOpening] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -113,9 +113,16 @@ export function DiaryOpening({
   const sceneTimers = useRef<number[]>([]);
 
   useEffect(() => {
-    if (startReady || reduce) {
+    if (startReady) {
       setPhase('ready');
       setWished(true);
+      return;
+    }
+    if (reduce) {
+      // Reduced motion skips the timed text sequence, but the candles still start
+      // lit and go out only when she chooses to blow them.
+      setPhase('cake');
+      setLineIndex(LINES.length - 1);
       return;
     }
     sceneTimers.current = [

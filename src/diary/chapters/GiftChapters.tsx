@@ -467,7 +467,7 @@ export function FinalChapter({ onCloseDiary }: { onCloseDiary: () => void }) {
                     <PenguinMark className="h-9 w-9" />
                     <DolphinMark className="h-7 w-11" />
                   </span>
-                  <p className="font-script text-[1.7rem] leading-none text-primary/70">your penguin &amp; your dolphin</p>
+                  <p className="font-script text-[1.7rem] leading-none text-primary/70">my penguin &amp; my dolphin</p>
                 </div>
               </motion.article>
 
