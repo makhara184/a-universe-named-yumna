@@ -6,9 +6,9 @@ running app was inspected in source and in the browser on 23–24 December 2026.
 
 ## Summary
 
-- **29 photographic / designed JPEGs** live in `public/images/` and all 29 are used.
-- **26 real photographs** sourced from Wikimedia Commons (one with a CC0
-  dedication, one public-domain archival scan). Each was downloaded through
+- **28 photographic / designed JPEGs** live in `public/images/` and all 28 are used.
+- **25 real photographs** sourced from Wikimedia Commons (one with a CC0
+  dedication). Each was downloaded through
   Wikimedia's `Special:FilePath` resizing service, cropped to its display aspect
   ratio and saved as an optimised JPEG with `sharp` (`mozjpeg`, quality 80–86).
 - **2 birthday-cake artworks** (`cake-lit.jpg`, `cake-wish.jpg`) were generated
@@ -47,7 +47,6 @@ running app was inspected in source and in the browser on 23–24 December 2026.
 | `flower-babys-breath.jpg` | 1000×1250 | Garden — The Baby's Breath of Little Joys | [Close-up of 2 baby's breath flowers](https://commons.wikimedia.org/wiki/File:Close-up_of_2_baby%27s_breath_(Gypsophila_paniculata)_flowers.jpg) | Avenue (derivative) | CC BY-SA 3.0 |
 | `beauty-rose.jpg` | 1200×1500 | Beauty of You / gallery — red rose portrait | [Red rose with black background](https://commons.wikimedia.org/wiki/File:Red_rose_with_black_background.jpg) | Laitche | CC BY-SA 4.0 |
 | `beauty-moon.jpg` | 1200×1500 | Beauty of You / gallery — Moon portrait | [Waxing Crescent Moon WTR-MN-1](https://commons.wikimedia.org/wiki/File:Waxing_Crescent_Moon_WTR-MN-1.jpg) | Shadowmeld Photography | CC BY-SA 4.0 |
-| `beauty-letter.jpg` | 1200×1500 | Beauty of You / gallery — handwritten letter | [Handwritten Letter to D. H. Cook (DPLA), page 1](https://commons.wikimedia.org/wiki/File:Handwritten_Letter_to_D._H._Cook_from_Carolina_Cook_-_DPLA_-_56162c270f60b61e1a3ee47c3f7b5a3f_(page_1).jpg) | Stanly County Museum / DPLA | Public domain |
 | `beauty-garden.jpg` | 1200×1500 | Beauty of You / gallery — rose field | [Rose fields Vampula 1](https://commons.wikimedia.org/wiki/File:Rose_fields_Vampula_1.jpg) | kallerna | CC BY-SA 4.0 |
 | `beauty-stars.jpg` | 1200×1500 | Beauty of You / gallery — winter star field | [Orion and Canis Major Regions](https://commons.wikimedia.org/wiki/File:Orion_and_Canis_Major_Regions_(32779482050).jpg) | Stephen Rahn | CC0 1.0 |
 | `memory-books.jpg` | 1200×1200 | Memories — library shelves | [Library Books Bookshelves (Unsplash)](https://commons.wikimedia.org/wiki/File:Library_Books_Bookshelves_(Unsplash).jpg) | Davide Cantelli | CC0 1.0 |
@@ -92,6 +91,7 @@ astronomical photographs (waxing crescent Moon; Orion and Canis Major region).
 | --- | --- |
 | Nine illustrated scene JPEGs (`portrait-placeholder`, old `beauty-*`, old `memory-*`) that were originally generated SVG scenes | Real photographs in every slot (see table above); `beauty-*` are now real photos and `memory-*` are real photos |
 | `portrait-placeholder.jpg` | Deleted (no references) |
+| `beauty-letter.jpg` (an unrelated 1864 archival letter scan that opened with "Dear Brother") | Deleted with its gallery entry; a wrong personal letter must never appear in Yumna's diary |
 | Eight SVG cartoon garden flowers + animated cartoon butterflies | Thirteen distinct real flower photographs in a botanical photo grid with a photo diary card dialog; no animated flowers |
 | Illustrated Moon / star map / constellation SVG in the celestial chapter | Five real photographic plates (Milky Way, Moon, Orion, Taurus, Canis Major); `CrescentMoon` remains only as a small diary-page motif |
 | Animated "galaxy" opening background | Real Milky Way photograph (`opening-sky.jpg`) kept static, with canvas fireworks, petals and a real cake |

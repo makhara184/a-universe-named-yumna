@@ -160,17 +160,6 @@ I hope you know, even in a small way, that your daughter is deeply cherished. He
       favorite: false
     },
     {
-      id: 'photo-letter',
-      url: '/images/beauty-letter.jpg',
-      caption: 'Everything I could not say out loud',
-      date: '',
-      note: 'A page of handwriting, like the letters tucked inside this diary.',
-      albumId: 'album-little-joys',
-      placeholder: false,
-      beauty: false,
-      favorite: false
-    },
-    {
       id: 'photo-garden',
       url: '/images/beauty-garden.jpg',
       caption: 'A garden that blooms the way you make rooms bloom',
