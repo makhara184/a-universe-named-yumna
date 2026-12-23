@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { BookOpen, ChevronDown, Sparkles, Star } from 'lucide-react';
+import { BookOpen, ChevronDown, Sparkles, Star, Wind } from 'lucide-react';
 import { MusicControl } from '../MusicControl';
 import { Ornament } from '../ui';
 import { useContent } from '../../context/ContentContext';
@@ -36,6 +36,24 @@ const WISH_SPARKLES = Array.from({ length: 22 }, (_, index) => ({
   size: 3 + (index % 4) * 1.6,
   rise: 110 + (index % 6) * 26,
   sway: index % 2 === 0 ? 26 : -22
+}));
+
+/** Soft streams of air that sweep across the candle flames. */
+const GUST_STREAKS = Array.from({ length: 9 }, (_, index) => ({
+  top: 6 + (index % 5) * 5.5,
+  left: (index * 13) % 64,
+  width: 64 + (index % 4) * 26,
+  height: 3 + (index % 3) * 1.6,
+  delay: (index % 5) * 70,
+  duration: 620 + (index % 4) * 120
+}));
+
+const GUST_PUFFS = Array.from({ length: 7 }, (_, index) => ({
+  top: 4 + ((index * 4.3) % 26),
+  left: 8 + ((index * 17) % 70),
+  size: 46 + (index % 4) * 18,
+  delay: 20 + (index % 4) * 70,
+  duration: 760 + (index % 3) * 110
 }));
 
 function CornerFiligree({ className }: { className?: string }) {
@@ -87,9 +105,11 @@ export function DiaryOpening({
   const [phase, setPhase] = useState<OpeningPhase>(() => (startReady || reduce ? 'ready' : 'lines'));
   const [lineIndex, setLineIndex] = useState(0);
   const [wished, setWished] = useState(() => startReady || Boolean(reduce));
+  const [blowing, setBlowing] = useState(false);
   const [opening, setOpening] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const openTimer = useRef<number | null>(null);
+  const blowTimer = useRef<number | null>(null);
   const sceneTimers = useRef<number[]>([]);
 
   useEffect(() => {
@@ -116,6 +136,7 @@ export function DiaryOpening({
     rootRef.current?.focus({ preventScroll: true });
     return () => {
       if (openTimer.current) window.clearTimeout(openTimer.current);
+      if (blowTimer.current) window.clearTimeout(blowTimer.current);
       sceneTimers.current.forEach((timer) => window.clearTimeout(timer));
     };
   }, []);
@@ -132,9 +153,20 @@ export function DiaryOpening({
   };
 
   const makeWish = () => {
-    if (wished) return;
-    setWished(true);
-    setPhase('ready');
+    if (wished || blowing) return;
+    if (reduce) {
+      setWished(true);
+      setPhase('ready');
+      return;
+    }
+    // A gentle puff of air crosses the cake, the flames flicker, then they go out.
+    setBlowing(true);
+    if (blowTimer.current) window.clearTimeout(blowTimer.current);
+    blowTimer.current = window.setTimeout(() => {
+      setBlowing(false);
+      setWished(true);
+      setPhase('ready');
+    }, 1050);
   };
 
   const open = () => {
@@ -297,18 +329,31 @@ export function DiaryOpening({
                   ) : (
                     <div>
                       <p className="mx-auto mt-5 max-w-md font-display text-[1.22rem] italic leading-[1.55] text-ivory/80 sm:text-[1.4rem] lg:mx-0">
-                        Close your eyes for a second. Make a wish. Then let the candles carry it up to the stars.
+                        Close your eyes for a second. Make a wish. Then blow the candles and let them carry it up to the stars.
                       </p>
-                      <button
-                        type="button"
-                        onClick={makeWish}
-                        className="group relative mx-auto mt-6 inline-flex min-h-14 items-center justify-center gap-3 overflow-hidden rounded-full border border-gold/80 bg-gradient-to-b from-[#f3ddb0] via-[#d6b477] to-[#b88d52] px-8 text-[11px] font-semibold uppercase tracking-[0.24em] text-secondary shadow-[0_0_55px_-10px_rgba(214,180,119,0.95)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_70px_-8px_rgba(214,180,119,1)] sm:px-10 sm:text-xs lg:mx-0"
-                      >
-                        <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-                        <Star className="relative h-4 w-4" aria-hidden="true" />
-                        <span className="relative">Make a wish</span>
-                        <Sparkles className="relative h-4 w-4" aria-hidden="true" />
-                      </button>
+                      <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                        <button
+                          type="button"
+                          onClick={makeWish}
+                          disabled={blowing}
+                          className="group relative inline-flex min-h-14 items-center justify-center gap-3 overflow-hidden rounded-full border border-gold/80 bg-gradient-to-b from-[#f3ddb0] via-[#d6b477] to-[#b88d52] px-8 text-[11px] font-semibold uppercase tracking-[0.24em] text-secondary shadow-[0_0_55px_-10px_rgba(214,180,119,0.95)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_70px_-8px_rgba(214,180,119,1)] disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0 sm:px-10 sm:text-xs"
+                        >
+                          <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+                          <Star className="relative h-4 w-4" aria-hidden="true" />
+                          <span className="relative">Make a wish</span>
+                          <Sparkles className="relative h-4 w-4" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={makeWish}
+                          disabled={blowing}
+                          aria-label={blowing ? 'Blowing the candles' : 'Blow the candles'}
+                          className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-gold/50 bg-white/[0.06] px-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory/85 backdrop-blur transition-all duration-300 hover:border-gold hover:text-gold disabled:cursor-wait disabled:opacity-70 sm:text-[11px]"
+                        >
+                          <Wind className={cn('h-4 w-4', blowing ? 'text-gold' : 'text-gold/80')} aria-hidden="true" />
+                          <span>{blowing ? 'Blowing…' : 'Blow the candles'}</span>
+                        </button>
+                      </div>
                       <p className="mt-4 hidden text-[10px] uppercase tracking-[0.2em] text-ivory/40 sm:block">
                         No microphone needed · just a quiet wish and a tap
                       </p>
@@ -349,7 +394,8 @@ export function DiaryOpening({
                   alt="An ivory and dusty pink birthday cake with gold details, roses and glowing candles"
                   className={cn(
                     'absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms]',
-                    wished ? 'opacity-0' : 'opacity-100'
+                    wished ? 'opacity-0' : 'opacity-100',
+                    blowing && 'cake-blowing'
                   )}
                   draggable={false}
                 />
@@ -367,9 +413,55 @@ export function DiaryOpening({
                 {!wished && (
                   <span
                     aria-hidden="true"
-                    className="cake-flame-glow pointer-events-none absolute inset-0"
+                    className={cn(
+                      'cake-flame-glow pointer-events-none absolute inset-0 transition-opacity duration-500',
+                      blowing && 'opacity-30'
+                    )}
                   />
                 )}
+
+                {/* A soft puff of air that sweeps across the candles. */}
+                <AnimatePresence>
+                  {blowing && (
+                    <motion.div
+                      key="air-gust"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 overflow-hidden"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0, transition: { duration: 0.35 } }}
+                    >
+                      {GUST_PUFFS.map((puff, index) => (
+                        <span
+                          key={`puff-${index}`}
+                          className="cake-gust-puff"
+                          style={{
+                            top: `${puff.top}%`,
+                            left: `${puff.left}%`,
+                            width: `${puff.size}px`,
+                            height: `${puff.size * 0.62}px`,
+                            animationDelay: `${puff.delay}ms`,
+                            animationDuration: `${puff.duration}ms`
+                          }}
+                        />
+                      ))}
+                      {GUST_STREAKS.map((streak, index) => (
+                        <span
+                          key={`streak-${index}`}
+                          className="cake-gust"
+                          style={{
+                            top: `${streak.top}%`,
+                            left: `${streak.left}%`,
+                            width: `${streak.width}px`,
+                            height: `${streak.height}px`,
+                            animationDelay: `${streak.delay}ms`,
+                            animationDuration: `${streak.duration}ms`
+                          }}
+                        />
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 <AnimatePresence>
                   {wished && showReady && !reduce && (

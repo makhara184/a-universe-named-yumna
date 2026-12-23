@@ -687,12 +687,99 @@
   animation: candle-breathe 2.8s ease-in-out infinite;
 }
 
+@keyframes cake-gust {
+  0% {
+    transform: translateX(-160%) skewX(-16deg);
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0.82;
+  }
+  100% {
+    transform: translateX(560%) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+.cake-gust {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 253, 246, 0.95) 34%,
+    rgba(255, 232, 196, 0.72) 68%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(255, 248, 230, 0.45);
+  filter: blur(1px);
+  opacity: 0;
+  animation-name: cake-gust;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes cake-gust-puff {
+  0% {
+    transform: translate3d(-30%, 12%, 0) scale(0.45);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(300%, -22%, 0) scale(1.35);
+    opacity: 0;
+  }
+}
+
+.cake-gust-puff {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 251, 242, 0.86) 0%, rgba(244, 220, 229, 0.48) 44%, transparent 72%);
+  filter: blur(6px);
+  opacity: 0;
+  animation-name: cake-gust-puff;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes cake-flicker {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  25% {
+    filter: brightness(0.86);
+  }
+  52% {
+    filter: brightness(0.72);
+  }
+  78% {
+    filter: brightness(0.92);
+  }
+}
+
+.cake-blowing {
+  animation: cake-flicker 1.05s ease-in-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .opening-petal,
-  .cake-flame-glow {
+  .cake-flame-glow,
+  .cake-gust,
+  .cake-gust-puff,
+  .cake-blowing {
     animation: none;
   }
-  .opening-petal {
+  .opening-petal,
+  .cake-gust,
+  .cake-gust-puff {
     display: none;
   }
 }
