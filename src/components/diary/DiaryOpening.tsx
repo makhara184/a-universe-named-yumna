@@ -4,7 +4,7 @@ import { BookOpen, ChevronDown, Sparkles, Star, Wind } from 'lucide-react';
 import { MusicControl } from '../MusicControl';
 import { Ornament } from '../ui';
 import { useContent } from '../../context/ContentContext';
-import { cn } from '../../lib/utils';
+import { assetUrl, cn } from '../../lib/utils';
 import { Fireworks } from './Fireworks';
 
 const LINES = [
@@ -198,7 +198,7 @@ export function DiaryOpening({
       {/* Real night-sky photograph: static, never animated or rotated. */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
         <img
-          src="/images/opening-sky.jpg"
+          src={assetUrl('/images/opening-sky.jpg')}
           alt=""
           className="h-full w-full object-cover object-center opacity-[0.78]"
           draggable={false}
@@ -397,7 +397,7 @@ export function DiaryOpening({
 
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.9rem] border border-gold/45 bg-[#120817] shadow-[0_45px_110px_-35px_rgba(0,0,0,0.95)] sm:rounded-[2.2rem]">
                 <img
-                  src="/images/cake-lit.jpg"
+                  src={assetUrl('/images/cake-lit.jpg')}
                   alt="An ivory and dusty pink birthday cake with gold details, roses and glowing candles"
                   className={cn(
                     'absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms]',
@@ -407,7 +407,7 @@ export function DiaryOpening({
                   draggable={false}
                 />
                 <img
-                  src="/images/cake-wish.jpg"
+                  src={assetUrl('/images/cake-wish.jpg')}
                   alt="The birthday cake with its candles gently blown out and soft wisps of smoke rising"
                   className={cn(
                     'absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms]',

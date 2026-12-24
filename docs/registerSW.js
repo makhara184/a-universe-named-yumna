@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/a-universe-named-yumna/sw.js', { scope: '/a-universe-named-yumna/' })})}

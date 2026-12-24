@@ -6,6 +6,15 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
+/** Prefix a site-local path with the deploy base ("/" or a sub-path such as "/a-universe-named-yumna/"). */
+export function assetUrl(path: string): string {
+  if (!path || !path.startsWith('/')) return path;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  if (!base) return path;
+  if (path === base || path.startsWith(`${base}/`)) return path;
+  return `${base}${path}`;
+}
+
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 
 export function isHexColor(value: string): boolean {

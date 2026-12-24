@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { assetUrl, cn } from '../lib/utils';
 
 interface ArtImageProps {
   src: string;
@@ -37,7 +37,7 @@ export function ArtImage({ src, alt, className, imgClassName, eager = false, siz
 
   return (
     <img
-      src={src}
+      src={assetUrl(src)}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"

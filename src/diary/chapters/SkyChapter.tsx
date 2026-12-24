@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BookOpen, Compass, Moon } from 'lucide-react';
 import { ArtImage } from '../../components/ArtImage';
 import { Ornament } from '../../components/ui';
-import { cn } from '../../lib/utils';
+import { assetUrl, cn } from '../../lib/utils';
 import { DolphinMark, StarDots } from '../art';
 
 type SkyKey = 'all' | 'moon' | 'orion' | 'taurus' | 'canis';
@@ -204,7 +204,7 @@ export function SkyChapter() {
                   className="absolute inset-0"
                 >
                   <img
-                    src={activeGroup.image}
+                    src={assetUrl(activeGroup.image)}
                     alt={activeGroup.alt}
                     loading="lazy"
                     decoding="async"

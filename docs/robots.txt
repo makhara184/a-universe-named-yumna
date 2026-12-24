@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /secret
+Disallow: /api/
+
+# A private birthday gift. Please do not index the private rooms.

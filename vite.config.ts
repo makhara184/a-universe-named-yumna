@@ -1,4 +1,6 @@
+import { copyFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { resolve } from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -81,6 +83,25 @@ function secretApiPlugin(secretPhrase: string): Plugin {
   };
 }
 
+/** GitHub Pages has no rewrite rules; 404.html lets deep links such as /secret load the app. */
+function spa404Plugin(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'yumna-spa-404',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      try {
+        copyFileSync(resolve(outDir, 'index.html'), resolve(outDir, '404.html'));
+      } catch {
+        // The build did not produce an index.html; nothing to copy.
+      }
+    }
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
@@ -89,6 +110,10 @@ export default defineConfig(({ mode }) => {
     env.VITE_SITE_URL ||
     (vercelHost ? `https://${vercelHost}` : 'http://127.0.0.1:5173')
   ).replace(/\/+$/, '');
+  // Base path for sub-folder hosting such as GitHub Pages project sites.
+  // Empty or "/" keeps the site at the domain root.
+  const rawBase = (env.VITE_BASE_PATH || '/').replace(/^\/+|\/+$/g, '');
+  const basePath = rawBase ? `/${rawBase}/` : '/';
 
   function siteUrlPlugin(): Plugin {
     return {
@@ -100,9 +125,11 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    base: basePath,
     plugins: [
       react(),
       siteUrlPlugin(),
+      spa404Plugin(),
       secretApiPlugin(env.SECRET_DOOR_PASSWORD || ''),
       VitePWA({
         registerType: 'autoUpdate',
@@ -117,13 +144,13 @@ export default defineConfig(({ mode }) => {
           background_color: '#260D1B',
           display: 'standalone',
           orientation: 'portrait-primary',
-          start_url: '/',
-          scope: '/',
+          start_url: './',
+          scope: './',
           icons: [
-            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+            { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
             {
-              src: '/icons/icon-maskable-512.png',
+              src: 'icons/icon-maskable-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable'
@@ -132,7 +159,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2,ico,mp3}'],
-          navigateFallback: '/index.html',
+          navigateFallback: `${basePath}index.html`,
           navigateFallbackDenylist: [/^\/api\//],
           cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,

@@ -18,9 +18,13 @@ import '@fontsource/caveat/latin-600.css';
 import './index.css';
 import App from './App';
 
+// Routes live under the deploy base (for example "/" on Vercel/Sites or
+// "/a-universe-named-yumna" on GitHub Pages).
+const routerBasename = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '') || '/';
+
 createRoot(document.getElementById('root') as HTMLElement).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <App />
     </BrowserRouter>
   </StrictMode>
